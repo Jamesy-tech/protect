@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Protect</title>
+
+<!-- Google Font: Mulish -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@200..1000&display=swap" rel="stylesheet">
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #000;
+    color: #fff;
+    font-family: "Mulish", sans-serif;
+    display: grid;
+    place-items: center;
+    height: 100vh;
+  }
+
+  .card {
+    background: #0d0d0d;
+    border: 1px solid #2a2a2a;
+    padding: 28px 24px;
+    width: 260px;
+    text-align: center;
+  }
+
+  h2 {
+    margin: 0 0 18px;
+    font-weight: 500;
+    font-size: 18px;
+    color: #ddd;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    background: #000;
+    border: 1px solid #333;
+    color: #fff;
+    text-align: center;
+    outline: none;
+    font-family: inherit;
+    transition: border 0.2s;
+  }
+
+  input:focus {
+    border-color: #666;
+  }
+
+  button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+    background: #111;
+    border: 1px solid #333;
+    color: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+
+  button:hover {
+    background: #1a1a1a;
+    border-color: #555;
+  }
+
+  .msg {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #888;
+  }
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+
+const routes = {
+  scripts: "0214",
+  admin: "9999"
+};
+
+const params = new URLSearchParams(window.location.search);
+const from = params.get("from");
+const redirect = params.get("redirect");
+
+if (!from || !routes[from] || !redirect) {
+  document.body.innerHTML = "";
+} else {
+  const app = document.getElementById("app");
+
+  app.innerHTML = `
+    <div class="card">
+      <h2>Verification</h2>
+      <input type="password" id="codeInput" placeholder="Code" autofocus />
+      <button id="unlockBtn">Unlock</button>
+      <div class="msg" id="msg"></div>
+    </div>
+  `;
+
+  const input = document.getElementById("codeInput");
+  const btn = document.getElementById("unlockBtn");
+  const msg = document.getElementById("msg");
+
+  function checkCode() {
+    if (input.value === routes[from]) {
+      window.location.href = redirect;
+    } else {
+      msg.textContent = "Incorrect code";
+    }
+  }
+
+  btn.addEventListener("click", checkCode);
+
+  input.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") checkCode();
+  });
+}
+</script>
+
+</body>
+</html>
